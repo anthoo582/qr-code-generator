@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Generador de QR By Antho</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/9.4.4/math.min.js"></script>
+<script src="https://unpkg.com/html5-qrcode/minified/html5-qrcode.min.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-mode">
+<div class="mode-toggle">
+<label for="dark-mode-toggle">Modo Oscuro/Claro:</label>
+<input type="checkbox" id="dark-mode-toggle" onchange="toggleMode()">
+<span class="slider"></span>
+</div>
+<button class="calculator-button" onclick="toggleCalculator()">Calculadora</button>
+<div class="translate-container" id="translate">
+<button class="close-button" onclick="toggleTranslateWindow()">✖</button>
+<h2 id="translate-header">Selecciona un idioma para traducir:</h2>
+<div id="language-buttons">
+<button class="language-button" onclick="translateTo('en', this)">Inglés</button>
+<button class="language-button" onclick="translateTo('es', this)">Español</button>
+<button class="language-button" onclick="translateTo('ar', this)">Árabe</button>
+<button class="language-button" onclick="translateTo('fr', this)">Francés</button>
+<button class="language-button" onclick="translateTo('ru', this)">Ruso</button>
+<button class="language-button" onclick="translateTo('pt', this)">Portugués</button>
+<button class="language-button" onclick="translateTo('ur', this)">Urdu</button>
+<button class="language-button" onclick="translateTo('id', this)">Indonesio</button>
+</div>
+<div id="google_translate_element"></div>
+</div>
+<h1 id="header">Generador de Código QR</h1>
+<div class="input-group">
+<input type="text" id="url" placeholder="Introduce un Texto">
+<button onclick="generateQR()"><span id="generate-button">Generar QR</span></button>
+<button class="download-button" onclick="downloadQR()"><span id="download-button">Descargar QR</span></button>
+<div id="feedback-message"></div>
+</div>
+<div id="qrcode"></div>
+<a class="instagram-button" href="https://www.instagram.com/anthoo_.ok" target="_blank">
+<span>Instagram</span> <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt="Instagram">
+</a>
+<div class="footer">
+<p id="footer-text">Echo por Anthony Lopez</p>
+</div>
+<button class="more-button" onclick="openNewWindow()">Más</button>
+<div class="calculator-container" id="calculator">
+<button class="close-button" onclick="toggleCalculator()">✖</button>
+<input type="text" id="calc-display" disabled>
+<div class="buttons">
+<button onclick="appendToDisplay('7')">7</button>
+<button onclick="appendToDisplay('8')">8</button>
+<button onclick="appendToDisplay('9')">9</button>
+<button onclick="appendToDisplay('/')">/</button>
+<button onclick="appendToDisplay('4')">4</button>
+<button onclick="appendToDisplay('5')">5</button>
+<button onclick="appendToDisplay('6')">6</button>
+<button onclick="appendToDisplay('*')">*</button>
+<button onclick="appendToDisplay('1')">1</button>
+<button onclick="appendToDisplay('2')">2</button>
+<button onclick="appendToDisplay('3')">3</button>
+<button onclick="appendToDisplay('-')">-</button>
+<button onclick="appendToDisplay('0')">0</button>
+<button onclick="appendToDisplay('.')">.</button>
+<button onclick="calculateResult()">=</button>
+<button onclick="appendToDisplay('+')">+</button>
+<button onclick="clearDisplay()">C</button>
+<button onclick="deleteLastChar()">⌫</button>
+</div>
+</div>
+<div id="scanner-container" style="display: none;">
+<button class="close-button" onclick="toggleScanner()">✖</button>
+<div id="reader" style="width: 300px; height: 300px;"></div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
